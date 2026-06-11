@@ -1,1 +1,137 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Mystery Manor</title><link rel="stylesheet" href="style.css"></head><body><main class="app"><header class="hero"><div><p class="eyebrow">Clue-style mystery game</p><h1>Mystery Manor</h1><p>Single-player, pass-and-play, or online with game codes.</p></div><button id="resetBtn" class="ghost">Reset</button></header><section id="home" class="panel setup"><h2>Choose Mode</h2><div class="mode-grid"><button id="solo">Single Player<br><span>Play with bots</span></button><button id="local">Pass-and-Play<br><span>One device</span></button><button id="host">Host Online<br><span>Create code</span></button><button id="join">Join Online<br><span>Use code</span></button></div><p class="hint">Run <code>supabase-setup.sql</code> in Supabase first.</p></section><section id="lobby" class="panel setup hidden"><button id="back" class="ghost">← Back</button><h2 id="lobbyTitle">Lobby</h2><div id="codeBox" class="code hidden"><span>Game Code</span><strong id="codeText"></strong><button id="copy">Copy</button></div><input id="joinCode" class="hidden" placeholder="Game code" maxlength="6"><div class="row"><input id="name" placeholder="Detective name" maxlength="18"><button id="lobbyAction" class="primary">Continue</button></div><div id="players" class="chips"></div><button id="start" class="primary hidden">Start Game</button><p id="status" class="hint"></p></section><section id="game" class="game hidden"><aside class="panel"><h2>Case File</h2><div class="card"><p class="label">Current Turn</p><h3 id="turn">—</h3><p id="you">You: —</p><p id="loc">Location: —</p><p id="rollText">Roll: —</p><p id="clockText">Clock cards: 0 / 8</p></div><div class="actions"><button id="roll" class="primary">Roll</button><button id="clock">Draw Clock Card</button><button id="suggest">Suggestion</button><button id="accuse" class="danger">Final Accusation</button><button id="end" class="ghost">End Turn</button></div><h3>My Hand</h3><div id="hand" class="cards"></div><div id="shown" class="shown hidden"><p class="label">Shown to you</p><strong id="shownText"></strong></div><h3>Log</h3><div id="log" class="log"></div></aside><section><div class="panel boardTop"><h2>Board</h2><span id="badge" class="pill">Waiting</span></div><div id="board" class="board"></div></section><aside class="panel"><h2>Notes</h2><div id="notes"></div></aside></section><dialog id="choice"><form method="dialog"><h2 id="dialogTitle"></h2><div id="dialogBody"></div><menu><button value="cancel">Cancel</button><button value="submit" class="primary">Submit</button></menu></form></dialog><dialog id="msg"><form method="dialog"><h2 id="msgTitle"></h2><p id="msgText"></p><button value="ok" class="primary">Close</button></form></dialog></main><script src="supabase-config.js"></script><script type="module" src="script.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mystery Manor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Clue-style mystery game</p>
+        <h1>Mystery Manor</h1>
+        <p class="subtitle">Single-player, pass-and-play, or online multiplayer with game codes.</p>
+      </div>
+      <button id="resetBtn" class="ghost">Reset</button>
+    </header>
+
+    <section id="homeScreen" class="panel setup">
+      <h2>Choose Mode</h2>
+      <div class="mode-grid">
+        <button id="soloBtn" class="mode-card"><strong>Single Player</strong><span>Play against computer detectives.</span></button>
+        <button id="localBtn" class="mode-card"><strong>Pass-and-Play</strong><span>Multiple players on one device.</span></button>
+        <button id="hostBtn" class="mode-card"><strong>Host Online</strong><span>Create a game code.</span></button>
+        <button id="joinBtn" class="mode-card"><strong>Join Online</strong><span>Enter a game code.</span></button>
+      </div>
+      <p class="hint">Online multiplayer uses Supabase. Run the included SQL first.</p>
+    </section>
+
+    <section id="lobbyScreen" class="panel setup hidden">
+      <button id="backBtn" class="ghost small">← Back</button>
+      <h2 id="lobbyTitle">Lobby</h2>
+      <p id="lobbyHelp" class="hint"></p>
+
+      <div id="codeBox" class="game-code hidden">
+        <span>Game Code</span>
+        <strong id="codeText">------</strong>
+        <button id="copyBtn" class="small">Copy Code</button>
+      </div>
+
+      <input id="joinCode" class="hidden" placeholder="Enter game code" maxlength="6" />
+
+      <div class="player-entry">
+        <input id="playerName" placeholder="Detective name" maxlength="18" />
+        <button id="lobbyAction" class="primary">Continue</button>
+      </div>
+
+      <div id="playersList" class="chips"></div>
+      <button id="startBtn" class="primary hidden">Start Game</button>
+      <p id="statusText" class="hint"></p>
+    </section>
+
+    <section id="gameScreen" class="game hidden">
+      <aside class="panel sidebar">
+        <h2>Case File</h2>
+        <div class="turn-card">
+          <p class="label">Current Turn</p>
+          <h3 id="turnName">—</h3>
+          <p id="youName">You: —</p>
+          <p id="locationText">Location: —</p>
+          <p id="rollText">Roll: —</p>
+          <p id="mysteryText">Mystery cards: 0 drawn</p>
+        </div>
+
+        <div class="actions">
+          <button id="rollBtn" class="primary">Roll Dice</button>
+          <button id="mysteryBtn">Draw Mystery Card</button>
+          <button id="usePowerBtn">Use Power-Up</button>
+          <button id="suggestBtn">Make Suggestion</button>
+          <button id="accuseBtn" class="danger">Final Accusation</button>
+          <button id="endTurnBtn" class="ghost">End Turn</button>
+        </div>
+
+        <div>
+          <h3>My Hand</h3>
+          <div id="hand" class="cards"></div>
+        </div>
+
+        <div>
+          <h3>My Power-Ups</h3>
+          <div id="powers" class="cards"></div>
+        </div>
+
+        <div id="shownBox" class="shown hidden">
+          <p class="label">Card shown to you</p>
+          <strong id="shownText"></strong>
+        </div>
+
+        <h3>Log</h3>
+        <div id="log" class="log"></div>
+      </aside>
+
+      <section>
+        <div class="panel board-top">
+          <div>
+            <h2>Board</h2>
+            <p class="hint">Roll, click a highlighted tile, then suggest if you are in a room. Final accusations happen in the Guessing Room.</p>
+          </div>
+          <span id="turnBadge" class="pill">Waiting</span>
+        </div>
+        <div class="board-wrap">
+          <div id="board" class="board"></div>
+        </div>
+      </section>
+
+      <aside class="panel notes">
+        <h2>Detective Notes</h2>
+        <p class="hint">Private on your browser.</p>
+        <div id="notes"></div>
+      </aside>
+    </section>
+
+    <dialog id="choiceDialog">
+      <form method="dialog" class="dialog-form">
+        <h2 id="dialogTitle">Choose</h2>
+        <div id="dialogBody"></div>
+        <menu>
+          <button value="cancel" class="ghost">Cancel</button>
+          <button value="submit" class="primary">Submit</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <dialog id="msgDialog">
+      <form method="dialog" class="dialog-form">
+        <h2 id="msgTitle">Message</h2>
+        <p id="msgText"></p>
+        <button value="ok" class="primary">Close</button>
+      </form>
+    </dialog>
+  </main>
+
+  <script src="supabase-config.js"></script>
+  <script type="module" src="script.js"></script>
+</body>
+</html>

@@ -1,20 +1,27 @@
-# Mystery Manor Supabase Version
+# Mystery Manor Supabase v2
 
-## 1. Set up Supabase
-Open your Supabase project, go to SQL Editor, paste `supabase-setup.sql`, and click Run.
+This version fixes the online multiplayer issue where joined players stayed on "Waiting for host" by adding polling sync in addition to Supabase Realtime.
 
-## 2. Deploy
-Upload these files to GitHub, then import the repo in Vercel:
+It also replaces plain clock cards with Mystery Cards:
+- Secret Passage
+- Extra Roll
+- Private Peek
+- Refuse to Reveal
+- Quick Step
+- Stay Safe
+- Storm Delay
+- Secret Shuffle
+- Clock hazards
+- Final Clock Card elimination
 
-- index.html
-- style.css
-- script.js
-- supabase-config.js
-- supabase-setup.sql
-- README.md
+## Update steps
 
-## 3. Let people play
-Send them your Vercel URL. The host clicks Host Online and shares the 6-character code. Other players click Join Online and enter the code.
+1. Replace your existing project files with these files.
+2. In Supabase, run `supabase-setup.sql` in SQL Editor.
+3. Commit to GitHub.
+4. Vercel should redeploy automatically.
 
-## 4. Google Sites
-Google Sites → Insert → Embed → By URL → paste your Vercel URL.
+## Important
+
+Players use your Vercel link, not the Supabase link.
+Host creates a game code. Other players enter that code.
