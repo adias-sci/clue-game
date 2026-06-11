@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mystery Manor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Clue-inspired browser game</p>
+        <h1>Mystery Manor</h1>
+        <p class="subtitle">Find the suspect, room, and weapon before the other detectives do.</p>
+      </div>
+      <button id="resetBtn" class="ghost">Reset Game</button>
+    </header>
+
+    <section id="setupScreen" class="panel setup">
+      <h2>Create Game</h2>
+      <p>Add 2–6 players. This version is playable on one device or shared screen. Deploy it to Vercel and embed it in Google Sites.</p>
+      <div class="player-entry">
+        <input id="playerName" type="text" placeholder="Player name" maxlength="18" />
+        <button id="addPlayerBtn">Add Player</button>
+      </div>
+      <div id="playersList" class="chips"></div>
+      <button id="startBtn" class="primary">Start Mystery</button>
+      <p class="hint">Tip: For private cards, each player can click “Reveal Hand” only on their turn.</p>
+    </section>
+
+    <section id="gameScreen" class="game hidden">
+      <aside class="panel sidebar">
+        <h2>Case File</h2>
+        <div class="turn-card">
+          <p class="label">Current Turn</p>
+          <h3 id="currentPlayerName">—</h3>
+          <p id="currentLocation">Location: Foyer</p>
+          <p id="rollResult">Roll: —</p>
+        </div>
+
+        <div class="actions">
+          <button id="rollBtn" class="primary">Roll Dice</button>
+          <button id="suggestBtn">Make Suggestion</button>
+          <button id="accuseBtn" class="danger">Make Accusation</button>
+          <button id="endTurnBtn" class="ghost">End Turn</button>
+        </div>
+
+        <div class="hand-box">
+          <div class="row">
+            <h3>Your Hand</h3>
+            <button id="revealBtn" class="small">Reveal</button>
+          </div>
+          <div id="handCards" class="cards muted">Hidden</div>
+        </div>
+
+        <div class="log-box">
+          <h3>Investigation Log</h3>
+          <div id="log" class="log"></div>
+        </div>
+      </aside>
+
+      <section class="board-wrap">
+        <div id="board" class="board" aria-label="Mystery Manor board"></div>
+      </section>
+
+      <aside class="panel notes">
+        <h2>Detective Notes</h2>
+        <p class="hint">Click cards to mark them as ruled out.</p>
+        <div id="notepad"></div>
+      </aside>
+    </section>
+
+    <dialog id="choiceDialog">
+      <form method="dialog" class="dialog-form">
+        <h2 id="dialogTitle">Choose</h2>
+        <div id="dialogBody"></div>
+        <menu>
+          <button value="cancel" class="ghost">Cancel</button>
+          <button id="dialogSubmit" value="submit" class="primary">Submit</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <dialog id="winnerDialog">
+      <form method="dialog" class="dialog-form">
+        <h2 id="winnerTitle">Case Solved!</h2>
+        <p id="winnerText"></p>
+        <button value="ok" class="primary">Close</button>
+      </form>
+    </dialog>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
